@@ -102,3 +102,7 @@ The project previews in this new website are illustrative design concepts, not s
 ## Featured construction demo
 
 [Summit Builders concept](https://barbosawebstudio.github.io/Barbosa-Web-Studio/demos/summit-builders/) — independent reconstruction, not an official company site. See [technical details and image credits](demos/summit-builders/README.md).
+
+## Standalone contracting demo
+
+[McAuliffe Contractors website](https://barbosawebstudio.github.io/McAuliffe-Contractors/) · [Source code and independent tests](https://github.com/barbosawebstudio/McAuliffe-Contractors). Independent portfolio reconstruction, not an official company site.

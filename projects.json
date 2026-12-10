@@ -17,10 +17,11 @@
       "title": "McAuliffe Contractors",
       "category": "business",
       "sector": "Contracting",
-      "description": "Business website project",
+      "description": "Independent contracting website demo with interactive renovation budgets, construction scheduling and downloadable project plans.",
       "brand": "McAULIFFE",
-      "headline": "Craft. Precision.",
-      "theme": 2
+      "headline": "Make room for better.",
+      "theme": 2,
+      "liveUrl": "https://barbosawebstudio.github.io/McAuliffe-Contractors/"
     },
     {
       "id": "fruit",
