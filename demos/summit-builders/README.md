@@ -4,6 +4,9 @@
 
 This AI-assisted website demonstration is not affiliated with or endorsed by a construction company. Exact company identity, services, licensing, locations and authentic photos remain unverified. No actual quotes, bookings, inquiries or claims of completed work are made.
 
+## Visual identity
+A distinct construction-industry design: photo-led full-width hero, heavyweight sans-serif headings, white navigation, charcoal panels, safety-orange accents, sharp corners and numbered service sections. Unlike the studio's editorial design, this concept uses an industrial visual system.
+
 ## Features
 Responsive accessible navigation, filterable reference gallery, native modal with Escape/focus restoration, user-defined budget estimator, downloadable budget and consultation drafts, native validation, FAQs, no-JavaScript fallbacks, automated unit/browser/axe tests.
 
