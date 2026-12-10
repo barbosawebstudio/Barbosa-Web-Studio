@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {budget,brief} from './model.mjs';
+test('default budget',()=>assert.deepEqual(budget({area:1000,rate:150,contingency:15}),{base:150000,reserve:22500,total:172500,low:155250,high:189750}));
+test('boundaries and zero contingency',()=>{assert.equal(budget({area:50,rate:1,contingency:0}).total,50);assert.equal(budget({area:10000,rate:2000,contingency:50}).total,30000000);});
+test('invalid and missing assumptions rejected',()=>{for(const input of [{area:49,rate:150,contingency:15},{area:1000,rate:0,contingency:15},{area:1000,rate:150,contingency:51},{area:1.5,rate:150,contingency:15},{}])assert.throws(()=>budget(input));});
+test('brief preserves content and states no sending',()=>{assert.match(brief({timeline:'Exploring options',details:'Kitchen redesign'}),/not sent/);assert.match(brief({timeline:'Exploring options',details:'Kitchen redesign'}),/Kitchen redesign/);assert.throws(()=>brief({timeline:'Exploring options',details:' '}));});

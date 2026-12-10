@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - name: Run pricing unit tests
-        run: node --test quote.test.mjs content.test.mjs
+        run: node --test quote.test.mjs content.test.mjs demos/summit-builders/model.test.mjs
       - name: Install accessibility audit engine
         run: npm install --no-save --package-lock=false axe-core@4.10.3
       - uses: actions/setup-python@v5
@@ -26,4 +26,6 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - name: Run browser regression tests
-        run: python browser_test.py
+        run: |
+          python browser_test.py
+          python demos/summit-builders/browser_test.py

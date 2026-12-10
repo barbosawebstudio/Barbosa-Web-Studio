@@ -6,10 +6,11 @@
       "title": "Summit Builders",
       "category": "business",
       "sector": "Construction",
-      "description": "Business website project",
+      "description": "Independent construction website demo with interactive gallery, budget planning and consultation drafts.",
       "brand": "SUMMIT",
       "headline": "Build something lasting.",
-      "theme": 1
+      "theme": 1,
+      "liveUrl": "https://barbosawebstudio.github.io/Barbosa-Web-Studio/demos/summit-builders/"
     },
     {
       "id": "mcauliffe",

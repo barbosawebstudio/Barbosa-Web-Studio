@@ -98,3 +98,7 @@ The project previews in this new website are illustrative design concepts, not s
 - Business email: barbosawebstudio@gmail.com
 - LinkedIn: [Brendan Barbosa](https://www.linkedin.com/in/brendan-barbosa-96949222b)
 - Studio GitHub: [barbosawebstudio](https://github.com/barbosawebstudio)
+
+## Featured construction demo
+
+[Summit Builders concept](https://barbosawebstudio.github.io/Barbosa-Web-Studio/demos/summit-builders/) — independent reconstruction, not an official company site. See [technical details and image credits](demos/summit-builders/README.md).
