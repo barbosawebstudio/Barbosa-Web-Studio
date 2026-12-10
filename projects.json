@@ -70,6 +70,16 @@
       "brand": "LION OF JUDAH CUP",
       "headline": "Play with purpose.",
       "theme": 7
+    },
+    {
+      "id": "road-to-pro",
+      "title": "Road-to-Pro",
+      "category": "community",
+      "sector": "Sports Technology",
+      "description": "Full-stack athlete performance platform featuring personalized workout generation, dynamic training schedules and progress management.",
+      "brand": "ROAD TO PRO",
+      "headline": "Train with purpose.",
+      "theme": 7
     }
   ]
 }

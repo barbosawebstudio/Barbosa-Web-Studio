@@ -108,6 +108,11 @@ function renderProjects(data){
     for(const [tag,cls,value] of [['span','tag',project.sector],['h3','',project.title],['p','',project.description]]){
       const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;body.append(el);
     }
+    const link=document.createElement(project.liveUrl?'a':'p');
+    link.className='project-link';
+    if(project.liveUrl){link.href=project.liveUrl;link.textContent='View live website ↗';link.setAttribute('aria-label','View '+project.title+' live website');article.classList.add('has-link');}
+    else {link.textContent='Live link not available';link.classList.add('note');}
+    body.append(link);
     article.append(preview,body);fragment.append(article);
   }
   grid.replaceChildren(fragment);projects=[...grid.querySelectorAll('[data-category]')];applyFilter(activeFilter);

@@ -5,7 +5,7 @@ A responsive digital studio portfolio and interactive project estimator. This is
 ## Features
 
 - Responsive layouts, semantic page structure and custom CSS design system.
-- Seven project listings with category filters and screen-reader status messages.
+- Eight project listings with category filters and screen-reader status messages.
 - Live pricing estimator with three packages, additional pages and optional features.
 - Reusable quote calculation module with automated unit tests.
 - Contact form with native validation and an email draft handoff.
@@ -81,9 +81,9 @@ In repository Settings > Pages, choose Deploy from a branch, select main and / (
 
 ## Selected studio projects
 
-Summit Builders, McAuliffe Contractors, Powell's Roofing, Fruit Republique, PrimePullsCards, Avivamento Church and Lion of Judah Cup.
+Summit Builders, McAuliffe Contractors, Powell's Roofing, Fruit Republique, PrimePullsCards, Avivamento Church Lion of Judah Cup and Road-to-Pro.
 
-The project previews in this new website are illustrative design concepts, not screenshots of the original client work. Verified live links and shareable client source code can be added later. No client-owned source code is included.
+The project previews in this new website are illustrative design concepts, not screenshots of the original client work. The CMS accepts optional public HTTPS website URLs. Project cards become clickable only when a valid URL is supplied; unconfirmed links are left blank. Verified live links and shareable client source code can be added later. No client-owned source code is included.
 
 ## Engineering decisions and limitations
 

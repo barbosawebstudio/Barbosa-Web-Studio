@@ -16,6 +16,14 @@ export function validateProjects(input) {
       if (typeof raw[key] !== 'string' || !raw[key].trim() || raw[key].trim().length > max) throw new Error('Invalid '+key+' for '+id+' (maximum '+max+' characters).');
       project[key] = raw[key].trim();
     }
+    if (raw.liveUrl !== undefined && typeof raw.liveUrl !== 'string') throw new Error('Website URL must be text.');
+    const liveUrl=(raw.liveUrl||'').trim();
+    if(liveUrl){
+      let url;
+      try{url=new URL(liveUrl);}catch{throw new Error('Enter a complete HTTPS website URL.');}
+      if(url.protocol!=='https:' || url.username || url.password || !url.hostname.includes('.') || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(url.hostname) || /\.(localhost|local|test|invalid|internal)$/i.test(url.hostname) || liveUrl.length>500) throw new Error('Enter a public HTTPS website URL without credentials.');
+      project.liveUrl=url.href;
+    }
     return project;
   });
   return {version:1,projects};
