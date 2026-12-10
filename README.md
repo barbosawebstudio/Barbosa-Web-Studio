@@ -81,7 +81,7 @@ In repository Settings > Pages, choose Deploy from a branch, select main and / (
 
 ## Selected studio projects
 
-Summit Builders and McAuliffe Contractors (website demos), Powell's Roofing ([source code](https://github.com/barbosawebstudio/Powells-Roofing), deployment pending verification), and Road-to-Pro (in development, not yet publicly deployed).
+Summit Builders and McAuliffe Contractors (website demos), Powell's Roofing ([website demo](https://barbosawebstudio.github.io/Powells-Roofing/), [source code](https://github.com/barbosawebstudio/Powells-Roofing)), and Road-to-Pro (in development, not yet publicly deployed).
 
 The project previews in this new website are illustrative design concepts, not screenshots of the original client work. The CMS accepts optional public HTTPS website URLs. Project cards become clickable when a valid live URL or GitHub repository URL is supplied; development status is explicitly labeled. Unconfirmed live URLs are left blank. Verified live links and shareable client source code can be added later. No client-owned source code is included.
 

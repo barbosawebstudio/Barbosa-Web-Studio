@@ -32,8 +32,8 @@
       "brand": "POWELL'S",
       "headline": "Above the rest.",
       "theme": 4,
-      "status": "deployment-pending",
-      "repoUrl": "https://github.com/barbosawebstudio/Powells-Roofing"
+      "repoUrl": "https://github.com/barbosawebstudio/Powells-Roofing",
+      "liveUrl": "https://barbosawebstudio.github.io/Powells-Roofing/"
     },
     {
       "id": "road-to-pro",

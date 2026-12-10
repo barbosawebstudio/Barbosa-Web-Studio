@@ -56,7 +56,8 @@ class StudioTests(unittest.TestCase):
             self.assertTrue(road.get_by_text("In development",exact=True).is_visible())
             self.assertEqual(road.locator("a").count(),0)
             roof=page.locator(".project").filter(has=page.get_by_role("heading",name="Powell's Roofing"))
-            self.assertEqual(roof.get_by_role("link").get_attribute("href"),"https://github.com/barbosawebstudio/Powells-Roofing")
+            self.assertEqual(roof.get_by_role("link").get_attribute("href"),"https://barbosawebstudio.github.io/Powells-Roofing/")
+            self.assertEqual(roof.locator(".project-status").count(),0)
 
     def test_pricing_and_invalid_values(self):
         page = self.open_site()
