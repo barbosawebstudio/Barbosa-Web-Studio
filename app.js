@@ -1,26 +1,30 @@
 import { calculateQuote } from './quote.mjs';
+import { loadPublished, readDraft, downloadFile } from './content.mjs';
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const buttons = [...document.querySelectorAll('[data-filter]')];
-const projects = [...document.querySelectorAll('[data-category]')];
+let projects = [...document.querySelectorAll('[data-category]')];
+let activeFilter='all';
 const results = document.querySelector('#results');
 
-buttons.forEach(button => button.addEventListener('click', () => {
-  const filter = button.dataset.filter;
-  buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+function applyFilter(filter) {
+  activeFilter=filter;
+  buttons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === filter)));
   let visible = 0;
   projects.forEach(project => {
     project.hidden = filter !== 'all' && project.dataset.category !== filter;
     if (!project.hidden) visible += 1;
   });
   results.textContent = 'Showing ' + visible + ' project' + (visible === 1 ? '' : 's');
-}));
+}
+buttons.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.filter)));
 
 const quoteForm = document.querySelector('#quote-form');
 const pages = document.querySelector('#pages');
 const upfront = document.querySelector('#upfront');
 const monthly = document.querySelector('#monthly');
 const useQuote = document.querySelector('#use-quote');
+const downloadQuote = document.querySelector('#download-quote');
 const contact = document.querySelector('#contact-form');
 const message = document.querySelector('#message');
 const contactStatus = document.querySelector('#contact-status');
@@ -36,12 +40,14 @@ function updateQuote() {
     upfront.textContent = 'Invalid page count';
     monthly.textContent = '—';
     useQuote.disabled = true;
+    downloadQuote.disabled = true;
     return;
   }
   const quote = calculateQuote(currentSelection());
   upfront.textContent = money.format(quote.upfront);
   monthly.textContent = money.format(quote.monthly) + '/mo';
   useQuote.disabled = false;
+  downloadQuote.disabled = false;
 }
 quoteForm.addEventListener('input', updateQuote);
 quoteForm.addEventListener('change', updateQuote);
@@ -82,3 +88,39 @@ contact.addEventListener('submit', event => {
 // Enable personal-information fields only after the submit handler is registered.
 contact.querySelectorAll('input, textarea, button').forEach(control => { control.disabled = false; });
 contactStatus.textContent = 'This opens your email app. No form data is stored or submitted to a server.';
+
+downloadQuote.addEventListener('click',()=>{
+  if(!quoteForm.reportValidity())return;
+  const selection=currentSelection(), quote=calculateQuote(selection);
+  const lines=['BARBOSA WEB STUDIO','Project estimate — indicative, not a contract','Package: '+selection.plan,'Additional pages: '+selection.pages,'Online ordering: '+(selection.ordering?'Yes':'No'),'E-commerce: '+(selection.commerce?'Yes':'No'),'Logo design: '+(selection.logo?'Yes':'No'),'Estimated upfront: '+money.format(quote.upfront),'Estimated monthly care: '+money.format(quote.monthly)+'/mo','Final scope and pricing subject to confirmation.','Contact: barbosawebstudio@gmail.com'];
+  downloadFile(lines.join('\n')+'\n','barbosa-web-studio-estimate.txt');
+});
+function renderProjects(data){
+  const grid=document.getElementById('project-grid');
+  const fragment=document.createDocumentFragment();
+  for(const project of data.projects){
+    const article=document.createElement('article');article.className='project';article.dataset.category=project.category;
+    const preview=document.createElement('div');preview.className='preview p'+project.theme;preview.setAttribute('aria-hidden','true');
+    const label=document.createElement('span');label.textContent=project.brand;
+    const headline=document.createElement('b');headline.textContent=project.headline;
+    preview.append(label,headline,document.createElement('i'));
+    const body=document.createElement('div');body.className='project-body';
+    for(const [tag,cls,value] of [['span','tag',project.sector],['h3','',project.title],['p','',project.description]]){
+      const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;body.append(el);
+    }
+    article.append(preview,body);fragment.append(article);
+  }
+  grid.replaceChildren(fragment);projects=[...grid.querySelectorAll('[data-category]')];applyFilter(activeFilter);
+}
+async function initializeProjects(){
+  try {
+    let data=null;
+    if(new URLSearchParams(location.search).get('preview')==='1'){
+      try{data=readDraft(localStorage);}catch{}
+      const banner=document.getElementById('preview-banner');banner.hidden=false;
+      if(!data)banner.firstChild.textContent='No valid local draft found. Showing published content. ';
+    }
+    renderProjects(data||await loadPublished());
+  }catch{ /* Preserve original static portfolio if JSON cannot load. */ }
+}
+initializeProjects();

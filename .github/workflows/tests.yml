@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: '22'
       - name: Run pricing unit tests
-        run: node --test quote.test.mjs
+        run: node --test quote.test.mjs content.test.mjs
+      - name: Install accessibility audit engine
+        run: npm install --no-save --package-lock=false axe-core@4.10.3
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

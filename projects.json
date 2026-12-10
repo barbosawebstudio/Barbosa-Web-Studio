@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "summit",
+      "title": "Summit Builders",
+      "category": "business",
+      "sector": "Construction",
+      "description": "Business website project",
+      "brand": "SUMMIT",
+      "headline": "Build something lasting.",
+      "theme": 1
+    },
+    {
+      "id": "mcauliffe",
+      "title": "McAuliffe Contractors",
+      "category": "business",
+      "sector": "Contracting",
+      "description": "Business website project",
+      "brand": "McAULIFFE",
+      "headline": "Craft. Precision.",
+      "theme": 2
+    },
+    {
+      "id": "fruit",
+      "title": "Fruit Republique",
+      "category": "retail",
+      "sector": "Food & beverage",
+      "description": "Brand website project",
+      "brand": "FRUIT REPUBLIQUE",
+      "headline": "Fresh by nature.",
+      "theme": 3
+    },
+    {
+      "id": "powell",
+      "title": "Powell's Roofing",
+      "category": "business",
+      "sector": "Roofing",
+      "description": "Business website project",
+      "brand": "POWELL'S",
+      "headline": "Above the rest.",
+      "theme": 4
+    },
+    {
+      "id": "prime",
+      "title": "PrimePullsCards",
+      "category": "retail",
+      "sector": "Collectibles",
+      "description": "Retail website project",
+      "brand": "PRIMEPULLS",
+      "headline": "Find your next pull.",
+      "theme": 5
+    },
+    {
+      "id": "avivamento",
+      "title": "Avivamento Church",
+      "category": "community",
+      "sector": "Faith community",
+      "description": "Organization website project",
+      "brand": "AVIVAMENTO",
+      "headline": "Faith. Community.",
+      "theme": 6
+    },
+    {
+      "id": "lion",
+      "title": "Lion of Judah Cup",
+      "category": "community",
+      "sector": "Sports & events",
+      "description": "Event website project",
+      "brand": "LION OF JUDAH CUP",
+      "headline": "Play with purpose.",
+      "theme": 7
+    }
+  ]
+}

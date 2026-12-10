@@ -1,12 +1,13 @@
 """Browser regression tests. Run: python3 browser_test.py"""
 from pathlib import Path
 import os
+import json
 import unittest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 URL = "https://studio.test/"
-TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css"}
+TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg":"image/svg+xml"}
 
 class StudioTests(unittest.TestCase):
     @classmethod
@@ -22,19 +23,19 @@ class StudioTests(unittest.TestCase):
         cls.browser.close()
         cls.p.stop()
 
-    def open_site(self, js=True, width=1280):
+    def open_site(self, js=True, width=1280, path=""):
         context = self.browser.new_context(java_script_enabled=js, viewport={"width": width, "height": 900})
         self.addCleanup(context.close)
         page = context.new_page()
         def serve(route):
             path = route.request.url.removeprefix(URL).split("?")[0] or "index.html"
             file = ROOT / path
-            if path in ("index.html", "styles.css", "app.js", "quote.mjs") and file.is_file():
+            if path in ("index.html", "styles.css", "app.js", "quote.mjs", "content.mjs", "projects.json", "editor.html", "editor.js", "accessibility.html", "favicon.svg") and file.is_file():
                 route.fulfill(status=200, content_type=TYPES[file.suffix], body=file.read_bytes())
             else:
                 route.fulfill(status=404, body="Not found")
         page.route(URL + "**", serve)
-        page.goto(URL)
+        page.goto(URL + path)
         return page
 
     def test_filters(self):
@@ -113,6 +114,88 @@ class StudioTests(unittest.TestCase):
         page.locator("#use-quote").click()
         self.assertEqual(message.input_value(), original)
         self.assertIn("too long", page.locator("#contact-status").inner_text())
+
+    def test_download_estimate(self):
+        page = self.open_site()
+        page.locator('[value="business"]').check()
+        page.locator("#pages").fill("2")
+        with page.expect_download() as info:
+            page.locator("#download-quote").click()
+        download = info.value
+        self.assertEqual(download.suggested_filename, "barbosa-web-studio-estimate.txt")
+        body = Path(download.path()).read_text()
+        self.assertIn("$1,199", body)
+        self.assertIn("$79/mo", body)
+
+    def test_keyboard_skip_link(self):
+        page = self.open_site()
+        page.keyboard.press("Tab")
+        self.assertTrue(page.locator(".skip").evaluate("(e) => e === document.activeElement"))
+        page.keyboard.press("Enter")
+        self.assertTrue(page.locator("#main").evaluate("(e) => e === document.activeElement"))
+
+    def test_editor_crud_preview_and_export(self):
+        page = self.open_site(path="editor.html")
+        page.locator("#new-project").click()
+        for key, value in (("title","Interview demo"),("sector","Software"),("description","Example project"),("brand","DEMO"),("headline","Build better.")):
+            page.locator("#project-"+key).fill(value)
+        page.locator("#editor-form button[type=submit]").click()
+        self.assertIn("saved", page.locator("#editor-status").inner_text())
+        page.reload()
+        item = page.get_by_role("button", name="Interview demo Software / business")
+        item.click()
+        page.locator("#project-title").fill("Updated interview demo")
+        page.locator("#editor-form button[type=submit]").click()
+        with page.expect_download() as info:
+            page.locator("#export-projects").click()
+        exported = json.loads(Path(info.value.path()).read_text())
+        self.assertEqual(len(exported["projects"]),8)
+        self.assertEqual(exported["projects"][-1]["title"],"Updated interview demo")
+        page.locator("#preview-link").click()
+        page.get_by_role("heading", name="Updated interview demo").wait_for()
+        self.assertTrue(page.locator("#preview-banner").is_visible())
+        page.goto(URL)
+        page.locator("#project-grid [data-category]").first.wait_for()
+        self.assertEqual(page.get_by_role("heading", name="Updated interview demo").count(),0)
+        page.goto(URL+"editor.html")
+        page.get_by_role("button",name="Updated interview demo Software / business").click()
+        page.once("dialog",lambda dialog:dialog.accept())
+        page.locator("#delete-project").click()
+        self.assertEqual(page.get_by_role("button",name="Updated interview demo Software / business").count(),0)
+
+    def test_editor_import_and_literal_markup(self):
+        page = self.open_site(path="editor.html")
+        control=page.locator("#import-projects")
+        control.set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"version":2,"projects":[]}'})
+        page.wait_for_function("document.querySelector('#editor-status').textContent.includes('Import rejected')")
+        data=json.loads((ROOT/"projects.json").read_text())
+        data["projects"][0]["title"]="<img src=x onerror=alert(1)>"
+        control.set_input_files({"name":"projects.json","mimeType":"application/json","buffer":json.dumps(data).encode()})
+        page.wait_for_function("document.querySelector('#editor-status').textContent.includes('Imported')")
+        page.locator("#preview-link").click()
+        page.get_by_role("heading",name="<img src=x onerror=alert(1)>").wait_for()
+        self.assertEqual(page.locator("#project-grid img").count(),0)
+
+    def test_editor_reset(self):
+        page=self.open_site(path="editor.html")
+        page.locator("#import-projects").set_input_files({"name":"empty.json","mimeType":"application/json","buffer":b'{"version":1,"projects":[]}'})
+        page.wait_for_function("document.querySelector('#project-total').textContent === '(0)'")
+        page.once("dialog",lambda dialog:dialog.accept())
+        page.locator("#reset-draft").click()
+        self.assertEqual(page.locator("#editor-item").count(),0)
+        self.assertEqual(page.locator(".editor-item").count(),7)
+
+    def test_automated_accessibility(self):
+        axe=ROOT/"node_modules"/"axe-core"/"axe.min.js"
+        self.assertTrue(axe.is_file(),"Install axe-core before running browser tests")
+        for path in ("","editor.html","accessibility.html"):
+            page=self.open_site(path=path)
+            if path=="editor.html":
+                page.locator("#new-project").wait_for()
+                page.wait_for_function("!document.querySelector('#new-project').disabled")
+            page.add_script_tag(path=str(axe))
+            violations=page.evaluate("""async () => (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))""")
+            self.assertEqual(violations,[],f"{path or 'homepage'}: {violations}")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
