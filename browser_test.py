@@ -47,6 +47,14 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(button.get_attribute("aria-pressed"), "true")
             self.assertEqual(page.locator("#results").inner_text(), f"Showing {count} project" + ("" if count==1 else "s"))
 
+    def test_clean_shared_url(self):
+        page=self.open_site(path="?utm_source=chatgpt.com&utm_medium=referral&v=11")
+        self.assertEqual(page.url,URL)
+        self.assertTrue(page.locator("#project-grid").is_visible())
+        page.goto(URL+"?preview=1&utm_source=chatgpt.com&example=keep#work")
+        self.assertEqual(page.url,URL+"?preview=1&example=keep#work")
+        self.assertTrue(page.locator("#preview-banner").is_visible())
+
     def test_published_content_cache_busting(self):
         page=self.open_site()
         with page.expect_request(lambda r: "projects.json?v=20261210-11" in r.url):

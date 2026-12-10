@@ -11,6 +11,7 @@ A responsive digital studio portfolio and interactive project estimator. This is
 - Contact form with native validation and an email draft handoff.
 - Visible keyboard focus, skip link, accessible labels, and reduced-motion styles.
 - No third-party runtime dependencies, tracking, or server-side data collection.
+- Shared URLs automatically remove UTM referral tags and numeric refresh markers while retaining functional query parameters and section anchors.
 
 - Git-backed published content (projects.json) and browser-local CMS demo with create, edit, delete, import, export, and preview.
 - Downloadable plain-text estimate; no personal data included.
