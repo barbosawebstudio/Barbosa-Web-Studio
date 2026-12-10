@@ -23,6 +23,8 @@ const monthly = document.querySelector('#monthly');
 const useQuote = document.querySelector('#use-quote');
 const contact = document.querySelector('#contact-form');
 const message = document.querySelector('#message');
+const contactStatus = document.querySelector('#contact-status');
+let lastEstimate = '';
 
 function currentSelection() {
   const data = new FormData(quoteForm);
@@ -52,18 +54,31 @@ useQuote.addEventListener('click', () => {
   const quote = calculateQuote(selection);
   const extras = [selection.pages ? selection.pages + ' additional page(s)' : '', selection.ordering ? 'Online ordering' : '', selection.commerce ? 'E-commerce' : '', selection.logo ? 'Logo design' : ''].filter(Boolean);
   const summary = 'Interested in the ' + selection.plan + ' package.\nAdd-ons: ' + (extras.join(', ') || 'None') + '\nEstimated upfront: ' + money.format(quote.upfront) + '\nEstimated monthly: ' + money.format(quote.monthly) + '/mo.';
-  const previous = message.value.split('\n\n--- Estimate ---\n')[0];
-  message.value = (previous.trim() ? previous.trim() + '\n\n--- Estimate ---\n' : '--- Estimate ---\n') + summary;
+  const block = '--- Estimate ---\n' + summary;
+  const previous = lastEstimate && message.value.includes(lastEstimate)
+    ? message.value.replace(lastEstimate, block)
+    : [message.value.trim(), block].filter(Boolean).join('\n\n');
+  if (previous.length > message.maxLength) {
+    contactStatus.textContent = 'Your project details are too long to add an estimate. Shorten your message and try again.';
+    message.focus();
+    return;
+  }
+  message.value = previous;
+  lastEstimate = block;
+  contactStatus.textContent = 'Estimate added to your project details.';
   message.focus();
 });
 
 contact.addEventListener('submit', event => {
   event.preventDefault();
   if (!contact.reportValidity()) return;
-  const data = new FormData(contact);
   const subject = 'Website project inquiry';
-  const body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message');
+  const body = 'Name: ' + document.querySelector('#name').value + '\nEmail: ' + document.querySelector('#email').value + '\n\n' + message.value;
   const url = 'mailto:barbosawebstudio@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  document.querySelector('#contact-status').textContent = 'Opening your email draft. Review and send it from your email app.';
+  contactStatus.textContent = 'Opening your email draft. Review and send it from your email app.';
   window.location.href = url;
 });
+
+// Enable personal-information fields only after the submit handler is registered.
+contact.querySelectorAll('input, textarea, button').forEach(control => { control.disabled = false; });
+contactStatus.textContent = 'This opens your email app. No form data is stored or submitted to a server.';
