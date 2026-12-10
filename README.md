@@ -1,39 +1,66 @@
 # Barbosa Web Studio
 
-Professional web development portfolio showcasing responsive websites, full-stack applications, and client projects.
+A responsive digital studio portfolio and interactive project estimator. This is a new AI-assisted implementation of the studio website, not a recovery of its previous Hostinger source code.
 
-Founded by Brendan Barbosa, a Computer Science graduate focused on creating user-friendly digital experiences for businesses and organizations.
+## Features
 
-## Selected projects
+- Responsive layouts, semantic page structure and custom CSS design system.
+- Seven project listings with category filters and screen-reader status messages.
+- Live pricing estimator with three packages, additional pages and optional features.
+- Reusable quote calculation module with automated unit tests.
+- Contact form with native validation and an email draft handoff.
+- Visible keyboard focus, skip link, accessible labels, and reduced-motion styles.
+- No third-party runtime dependencies, tracking, or server-side data collection.
 
-| Project | Sector |
+## Run locally
+
+Clone this repository and serve it using a local HTTP server:
+
+```bash
+git clone https://github.com/barbosawebstudio/Barbosa-Web-Studio.git
+cd Barbosa-Web-Studio
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. Use a server rather than opening the HTML file directly because the browser loads JavaScript modules.
+
+## Tests
+
+With Node.js 20 or newer installed:
+
+```bash
+node --test quote.test.mjs
+```
+
+Tests cover package prices, add-ons, boundary values and invalid selections.
+
+## Project structure
+
+| File | Purpose |
 | --- | --- |
-| Summit Builders | Construction |
-| McAuliffe Contractors | Contracting |
-| Powell's Roofing | Roofing |
-| Fruit Republique | Food and beverage |
-| PrimePullsCards | Trading cards and retail |
-| Avivamento Church | Faith-based organization |
-| Lion of Judah Cup | Sports and events |
+| index.html | Semantic page structure and native form controls |
+| styles.css | Responsive layouts and visual design |
+| app.js | User interactions and browser integration |
+| quote.mjs | Pure pricing calculation |
+| quote.test.mjs | Automated pricing tests |
 
-## Technical skill set
+## Deployment
 
-- **Front end:** HTML, CSS, JavaScript, TypeScript, React, Bootstrap
-- **Back end:** Node.js, Express.js, REST APIs
-- **Databases:** MongoDB, PostgreSQL, Supabase, SQL
-- **Tools:** Figma, Git, GitHub, Visual Studio Code
+In repository Settings > Pages, choose Deploy from a branch, select main and / (root), then save. The static site requires no build step or secrets.
 
-## Development approach
+## Selected studio projects
 
-- Understand business requirements and audience needs.
-- Plan site structure, navigation, and user flows.
-- Build responsive interfaces for desktop and mobile devices.
-- Test functionality and refine layouts based on feedback.
-- Prioritize readable content, intuitive navigation, and maintainable code.
+Summit Builders, McAuliffe Contractors, Powell's Roofing, Fruit Republique, PrimePullsCards, Avivamento Church and Lion of Judah Cup.
 
-## Portfolio scope
+The project previews in this new website are illustrative design concepts, not screenshots of the original client work. Verified live links and shareable client source code can be added later. No client-owned source code is included.
 
-This repository is a portfolio overview. Project demonstrations, verified live links, screenshots, and shareable source code may be added as appropriate. Client-owned source code and confidential information are not included.
+## Engineering decisions and limitations
+
+- Native HTML/CSS/JavaScript keeps the site easy to deploy and inspect. JavaScript modules separate business logic from the interface.
+- The contact form opens a mailto draft; it does not send messages automatically or store customer data.
+- Quote totals are estimates and do not represent final contracts.
+- Accessibility-oriented features are implemented, but formal WCAG 2.2 AA compliance is not claimed. Manual keyboard/screen-reader testing and automated audits should be performed before such a claim.
+- This implementation was developed with ChatGPT assistance. Review and understand the code before presenting it in an interview.
 
 ## Contact
 
