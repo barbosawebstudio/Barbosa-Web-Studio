@@ -5,7 +5,7 @@ A responsive digital studio portfolio and interactive project estimator. This is
 ## Features
 
 - Responsive layouts, semantic page structure and custom CSS design system.
-- Eight project listings with category filters and screen-reader status messages.
+- Four curated project listings with category filters and screen-reader status messages.
 - Live pricing estimator with three packages, additional pages and optional features.
 - Reusable quote calculation module with automated unit tests.
 - Contact form with native validation and an email draft handoff.
@@ -81,9 +81,9 @@ In repository Settings > Pages, choose Deploy from a branch, select main and / (
 
 ## Selected studio projects
 
-Summit Builders, McAuliffe Contractors, Powell's Roofing, Fruit Republique, PrimePullsCards, Avivamento Church Lion of Judah Cup and Road-to-Pro.
+Summit Builders and McAuliffe Contractors (website demos), Powell's Roofing ([source code](https://github.com/barbosawebstudio/Powells-Roofing), deployment pending verification), and Road-to-Pro (in development, not yet publicly deployed).
 
-The project previews in this new website are illustrative design concepts, not screenshots of the original client work. The CMS accepts optional public HTTPS website URLs. Project cards become clickable only when a valid URL is supplied; unconfirmed links are left blank. Verified live links and shareable client source code can be added later. No client-owned source code is included.
+The project previews in this new website are illustrative design concepts, not screenshots of the original client work. The CMS accepts optional public HTTPS website URLs. Project cards become clickable when a valid live URL or GitHub repository URL is supplied; development status is explicitly labeled. Unconfirmed live URLs are left blank. Verified live links and shareable client source code can be added later. No client-owned source code is included.
 
 ## Engineering decisions and limitations
 

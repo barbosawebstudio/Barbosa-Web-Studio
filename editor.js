@@ -1,7 +1,7 @@
 import {loadPublished,validateProjects,upsertProject,removeProject,readDraft,writeDraft,downloadFile,DRAFT_KEY} from './content.mjs';
 const $=id=>document.getElementById(id);
 const status=$('editor-status'), form=$('editor-form'), list=$('project-list');
-const fields=['title','category','sector','description','brand','headline','theme','liveUrl'];
+const fields=['title','category','sector','description','brand','headline','theme','liveUrl','status','repoUrl'];
 let published, data, selected=null;
 const notify=message=>{status.textContent=message;};
 function resetForm() {

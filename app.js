@@ -108,14 +108,26 @@ function renderProjects(data){
     for(const [tag,cls,value] of [['span','tag',project.sector],['h3','',project.title],['p','',project.description]]){
       const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;body.append(el);
     }
-    const link=document.createElement(project.liveUrl?'a':'p');
-    link.className='project-link';
-    if(project.liveUrl){link.href=project.liveUrl;link.textContent='View live website ↗';link.setAttribute('aria-label','View '+project.title+' live website');article.classList.add('has-link');}
-    else {link.textContent='Live link not available';link.classList.add('note');}
-    body.append(link);
+    if(project.status){
+      const status=document.createElement('p');status.className='project-status';
+      status.textContent=project.status==='in-development'?'In development':'Website deployment pending verification';
+      body.append(status);
+    }
+    const target=project.liveUrl||project.repoUrl;
+    if(target){
+      const link=document.createElement('a');link.className='project-link';link.href=target;
+      link.textContent=project.liveUrl?'View live website ↗':'View source on GitHub ↗';
+      link.setAttribute('aria-label','View '+project.title+(project.liveUrl?' live website':' source code'));
+      article.classList.add('has-link');body.append(link);
+    }else if(!project.status){
+      const note=document.createElement('p');note.className='project-link note';note.textContent='Live link not available';body.append(note);
+    }
     article.append(preview,body);fragment.append(article);
   }
-  grid.replaceChildren(fragment);projects=[...grid.querySelectorAll('[data-category]')];applyFilter(activeFilter);
+  grid.replaceChildren(fragment);projects=[...grid.querySelectorAll('[data-category]')];
+  for(const button of buttons)button.hidden=button.dataset.filter!=='all'&&!data.projects.some(p=>p.category===button.dataset.filter);
+  if(buttons.some(b=>b.dataset.filter===activeFilter&&b.hidden))activeFilter='all';
+  applyFilter(activeFilter);
 }
 async function initializeProjects(){
   try {

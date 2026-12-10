@@ -40,12 +40,23 @@ class StudioTests(unittest.TestCase):
 
     def test_filters(self):
         page = self.open_site()
-        for category, count in (("business", 3), ("retail", 2), ("community", 3), ("all", 8)):
+        for category, count in (("business", 3), ("community", 1), ("all", 4)):
             button = page.locator('[data-filter="' + category + '"]')
             button.click()
             self.assertEqual(page.locator("[data-category]:visible").count(), count)
             self.assertEqual(button.get_attribute("aria-pressed"), "true")
-            self.assertEqual(page.locator("#results").inner_text(), f"Showing {count} projects")
+            self.assertEqual(page.locator("#results").inner_text(), f"Showing {count} project" + ("" if count==1 else "s"))
+
+    def test_curated_portfolio(self):
+        for js in (True,False):
+            page=self.open_site(js=js)
+            self.assertEqual(page.locator("#project-grid h3").all_text_contents(),["Summit Builders","McAuliffe Contractors","Powell's Roofing","Road-to-Pro"])
+            self.assertFalse(page.locator('[data-filter="retail"]').is_visible())
+            road=page.locator(".project").filter(has=page.get_by_role("heading",name="Road-to-Pro"))
+            self.assertTrue(road.get_by_text("In development",exact=True).is_visible())
+            self.assertEqual(road.locator("a").count(),0)
+            roof=page.locator(".project").filter(has=page.get_by_role("heading",name="Powell's Roofing"))
+            self.assertEqual(roof.get_by_role("link").get_attribute("href"),"https://github.com/barbosawebstudio/Powells-Roofing")
 
     def test_pricing_and_invalid_values(self):
         page = self.open_site()
@@ -95,7 +106,7 @@ class StudioTests(unittest.TestCase):
         page = self.open_site(js=False)
         for selector in ("#name", "#email", "#message", "#contact-form button", "#use-quote"):
             self.assertTrue(page.locator(selector).is_disabled())
-        self.assertEqual(page.locator("[data-category]:visible").count(), 8)
+        self.assertEqual(page.locator("[data-category]:visible").count(), 4)
         self.assertEqual(page.locator('a[href="mailto:barbosawebstudio@gmail.com"]').count(), 1)
 
     def test_responsive_layout_and_links(self):
@@ -150,7 +161,7 @@ class StudioTests(unittest.TestCase):
         with page.expect_download() as info:
             page.locator("#export-projects").click()
         exported = json.loads(Path(info.value.path()).read_text())
-        self.assertEqual(len(exported["projects"]),9)
+        self.assertEqual(len(exported["projects"]),5)
         self.assertEqual(exported["projects"][-1]["title"],"Updated interview demo")
         page.locator("#preview-link").click()
         page.get_by_role("heading", name="Updated interview demo").wait_for()
@@ -186,7 +197,7 @@ class StudioTests(unittest.TestCase):
         page.once("dialog",lambda dialog:dialog.accept())
         page.locator("#reset-draft").click()
         self.assertEqual(page.locator("#editor-item").count(),0)
-        self.assertEqual(page.locator(".editor-item").count(),8)
+        self.assertEqual(page.locator(".editor-item").count(),4)
 
     def test_automated_accessibility(self):
         axe=ROOT/"node_modules"/"axe-core"/"axe.min.js"

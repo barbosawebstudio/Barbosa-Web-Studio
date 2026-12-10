@@ -24,64 +24,27 @@
       "liveUrl": "https://barbosawebstudio.github.io/McAuliffe-Contractors/"
     },
     {
-      "id": "fruit",
-      "title": "Fruit Republique",
-      "category": "retail",
-      "sector": "Food & beverage",
-      "description": "Brand website project",
-      "brand": "FRUIT REPUBLIQUE",
-      "headline": "Fresh by nature.",
-      "theme": 3
-    },
-    {
       "id": "powell",
       "title": "Powell's Roofing",
       "category": "business",
       "sector": "Roofing",
-      "description": "Business website project",
+      "description": "Independent roofing website demo with pitch-adjusted estimates, material comparisons and inspection planning.",
       "brand": "POWELL'S",
       "headline": "Above the rest.",
-      "theme": 4
-    },
-    {
-      "id": "prime",
-      "title": "PrimePullsCards",
-      "category": "retail",
-      "sector": "Collectibles",
-      "description": "Retail website project",
-      "brand": "PRIMEPULLS",
-      "headline": "Find your next pull.",
-      "theme": 5
-    },
-    {
-      "id": "avivamento",
-      "title": "Avivamento Church",
-      "category": "community",
-      "sector": "Faith community",
-      "description": "Organization website project",
-      "brand": "AVIVAMENTO",
-      "headline": "Faith. Community.",
-      "theme": 6
-    },
-    {
-      "id": "lion",
-      "title": "Lion of Judah Cup",
-      "category": "community",
-      "sector": "Sports & events",
-      "description": "Event website project",
-      "brand": "LION OF JUDAH CUP",
-      "headline": "Play with purpose.",
-      "theme": 7
+      "theme": 4,
+      "status": "deployment-pending",
+      "repoUrl": "https://github.com/barbosawebstudio/Powells-Roofing"
     },
     {
       "id": "road-to-pro",
       "title": "Road-to-Pro",
       "category": "community",
       "sector": "Sports Technology",
-      "description": "Full-stack athlete performance platform featuring personalized workout generation, dynamic training schedules and progress management.",
+      "description": "Full-stack athlete performance platform with personalized workout generation, dynamic schedules and progress management. Public demo not yet available.",
       "brand": "ROAD TO PRO",
       "headline": "Train with purpose.",
-      "theme": 7
+      "theme": 7,
+      "status": "in-development"
     }
   ]
 }

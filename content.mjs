@@ -24,6 +24,14 @@ export function validateProjects(input) {
       if(url.protocol!=='https:' || url.username || url.password || !url.hostname.includes('.') || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i.test(url.hostname) || /\.(localhost|local|test|invalid|internal)$/i.test(url.hostname) || liveUrl.length>500) throw new Error('Enter a public HTTPS website URL without credentials.');
       project.liveUrl=url.href;
     }
+    if(raw.status!==undefined&&raw.status!==''&&!['in-development','deployment-pending'].includes(raw.status)) throw new Error('Invalid project status.');
+    if(raw.status) project.status=raw.status;
+    if(raw.repoUrl!==undefined&&typeof raw.repoUrl!=='string') throw new Error('Repository URL must be text.');
+    const repoUrl=(raw.repoUrl||'').trim();
+    if(repoUrl){
+      if(!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/.test(repoUrl)) throw new Error('Enter a GitHub repository URL.');
+      project.repoUrl=repoUrl;
+    }
     return project;
   });
   return {version:1,projects};
