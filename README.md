@@ -39,4 +39,4 @@ This repository is a portfolio overview. Project demonstrations, verified live l
 
 - Business email: barbosawebstudio@gmail.com
 - LinkedIn: [Brendan Barbosa](https://www.linkedin.com/in/brendan-barbosa-96949222b)
-- Personal GitHub: [bbarbosa25](https://github.com/bbarbosa25)
+- Studio GitHub: [barbosawebstudio](https://github.com/barbosawebstudio)
