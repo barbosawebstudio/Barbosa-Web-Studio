@@ -47,6 +47,13 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(button.get_attribute("aria-pressed"), "true")
             self.assertEqual(page.locator("#results").inner_text(), f"Showing {count} project" + ("" if count==1 else "s"))
 
+    def test_published_content_cache_busting(self):
+        page=self.open_site()
+        with page.expect_request(lambda r: "projects.json?v=20261210-11" in r.url):
+            page.reload()
+        page.get_by_role("link",name="View Powell's Roofing live website").wait_for()
+        self.assertEqual(page.locator(".project-status").all_text_contents(),["In development"])
+
     def test_curated_portfolio(self):
         for js in (True,False):
             page=self.open_site(js=js)

@@ -1,4 +1,4 @@
-import {loadPublished,validateProjects,upsertProject,removeProject,readDraft,writeDraft,downloadFile,DRAFT_KEY} from './content.mjs';
+import {loadPublished,validateProjects,upsertProject,removeProject,readDraft,writeDraft,downloadFile,DRAFT_KEY} from './content.mjs?v=20261210-11';
 const $=id=>document.getElementById(id);
 const status=$('editor-status'), form=$('editor-form'), list=$('project-list');
 const fields=['title','category','sector','description','brand','headline','theme','liveUrl','status','repoUrl'];

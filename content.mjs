@@ -54,7 +54,7 @@ export function writeDraft(storage,data) {
   storage.setItem(DRAFT_KEY,JSON.stringify(validateProjects(data)));
 }
 export async function loadPublished() {
-  const response=await fetch(new URL('./projects.json',import.meta.url));
+  const response=await fetch(new URL('./projects.json?v=20261210-11',import.meta.url),{cache:'no-store'});
   if (!response.ok) throw new Error('Published content could not be loaded.');
   return validateProjects(await response.json());
 }

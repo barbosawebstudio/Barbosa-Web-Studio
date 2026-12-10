@@ -1,5 +1,5 @@
 import { calculateQuote } from './quote.mjs';
-import { loadPublished, readDraft, downloadFile } from './content.mjs';
+import { loadPublished, readDraft, downloadFile } from './content.mjs?v=20261210-11';
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const buttons = [...document.querySelectorAll('[data-filter]')];
