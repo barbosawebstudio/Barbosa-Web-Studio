@@ -39,3 +39,14 @@ test('only active portfolio projects are published with truthful statuses',()=>{
  const roof=projects.find(p=>p.id==='powell');assert.equal(roof.status,undefined);assert.equal(roof.liveUrl,'https://barbosawebstudio.github.io/Powells-Roofing/');assert.equal(roof.repoUrl,'https://github.com/barbosawebstudio/Powells-Roofing');
  assert.throws(()=>validateProjects({version:1,projects:[{...road,status:'unknown'}]}));assert.throws(()=>validateProjects({version:1,projects:[{...roof,repoUrl:'javascript:alert(1)'}]}));
 });
+
+ test('branded shortcut icons and manifest use repository-relative paths', async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const html=await readFile('index.html','utf8');
+  const manifest=JSON.parse(await readFile('site.webmanifest','utf8'));
+  assert.equal(manifest.short_name,'Barbosa Web');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
+  assert.ok(html.includes('href="./apple-touch-icon.png"'));assert.ok(html.includes('href="./site.webmanifest"'));
+  for(const [file,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512],['favicon-32.png',32]]){
+    const bytes=await readFile(file);assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(bytes.readUInt32BE(16),size);assert.equal(bytes.readUInt32BE(20),size);
+  }
+ });
