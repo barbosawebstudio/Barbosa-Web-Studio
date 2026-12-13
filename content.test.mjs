@@ -35,7 +35,7 @@ test('optional project URL accepts public HTTPS and rejects unsafe or local addr
 test('only active portfolio projects are published with truthful statuses',()=>{
  const projects=validateProjects(data).projects;
  assert.deepEqual(projects.map(p=>p.id),['summit','mcauliffe','powell','road-to-pro']);
- const road=projects.find(p=>p.id==='road-to-pro');assert.equal(road.status,'in-development');assert.equal(road.liveUrl,undefined);
+ const road=projects.find(p=>p.id==='road-to-pro');assert.equal(road.status,'in-development');assert.equal(road.liveUrl,undefined);assert.equal(road.repoUrl,'https://github.com/barbosawebstudio/Road-to-Pro');
  const roof=projects.find(p=>p.id==='powell');assert.equal(roof.status,undefined);assert.equal(roof.liveUrl,'https://barbosawebstudio.github.io/Powells-Roofing/');assert.equal(roof.repoUrl,'https://github.com/barbosawebstudio/Powells-Roofing');
  assert.throws(()=>validateProjects({version:1,projects:[{...road,status:'unknown'}]}));assert.throws(()=>validateProjects({version:1,projects:[{...roof,repoUrl:'javascript:alert(1)'}]}));
 });

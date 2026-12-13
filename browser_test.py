@@ -57,7 +57,7 @@ class StudioTests(unittest.TestCase):
 
     def test_published_content_cache_busting(self):
         page=self.open_site()
-        with page.expect_request(lambda r: "projects.json?v=20261210-11" in r.url):
+        with page.expect_request(lambda r: "projects.json?v=20261213-12" in r.url):
             page.reload()
         page.get_by_role("link",name="View Powell's Roofing live website").wait_for()
         self.assertEqual(page.locator(".project-status").all_text_contents(),["In development"])
@@ -69,7 +69,7 @@ class StudioTests(unittest.TestCase):
             self.assertFalse(page.locator('[data-filter="retail"]').is_visible())
             road=page.locator(".project").filter(has=page.get_by_role("heading",name="Road-to-Pro"))
             self.assertTrue(road.get_by_text("In development",exact=True).is_visible())
-            self.assertEqual(road.locator("a").count(),0)
+            self.assertEqual(road.get_by_role("link",name="View Road-to-Pro source code").get_attribute("href"),"https://github.com/barbosawebstudio/Road-to-Pro")
             roof=page.locator(".project").filter(has=page.get_by_role("heading",name="Powell's Roofing"))
             self.assertEqual(roof.get_by_role("link").get_attribute("href"),"https://barbosawebstudio.github.io/Powells-Roofing/")
             self.assertEqual(roof.locator(".project-status").count(),0)

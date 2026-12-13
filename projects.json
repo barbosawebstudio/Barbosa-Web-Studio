@@ -44,7 +44,8 @@
       "brand": "ROAD TO PRO",
       "headline": "Train with purpose.",
       "theme": 7,
-      "status": "in-development"
+      "status": "in-development",
+      "repoUrl": "https://github.com/barbosawebstudio/Road-to-Pro"
     }
   ]
 }
