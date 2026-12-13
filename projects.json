@@ -40,12 +40,12 @@
       "title": "Road-to-Pro",
       "category": "community",
       "sector": "Sports Technology",
-      "description": "Full-stack athlete performance platform with personalized workout generation, dynamic schedules and progress management. Public demo not yet available.",
+      "description": "Live beta: full-stack athlete platform with 4–12-week programs, adaptive scheduling, readiness tracking, email/password and six-digit code authentication.",
       "brand": "ROAD TO PRO",
       "headline": "Train with purpose.",
       "theme": 7,
-      "status": "in-development",
-      "repoUrl": "https://github.com/barbosawebstudio/Road-to-Pro"
+      "repoUrl": "https://github.com/barbosawebstudio/Road-to-Pro",
+      "liveUrl": "https://road-to-pro.onrender.com/"
     }
   ]
 }
