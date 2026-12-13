@@ -60,7 +60,7 @@ class StudioTests(unittest.TestCase):
         with page.expect_request(lambda r: "projects.json?v=20261213-12" in r.url):
             page.reload()
         page.get_by_role("link",name="View Powell's Roofing live website").wait_for()
-        self.assertEqual(page.locator(".project-status").all_text_contents(),["In development"])
+        self.assertEqual(page.locator(".project-status").all_text_contents(),[])
 
     def test_curated_portfolio(self):
         for js in (True,False):
@@ -68,8 +68,8 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(page.locator("#project-grid h3").all_text_contents(),["Summit Builders","McAuliffe Contractors","Powell's Roofing","Road-to-Pro"])
             self.assertFalse(page.locator('[data-filter="retail"]').is_visible())
             road=page.locator(".project").filter(has=page.get_by_role("heading",name="Road-to-Pro"))
-            self.assertTrue(road.get_by_text("In development",exact=True).is_visible())
-            self.assertEqual(road.get_by_role("link",name="View Road-to-Pro source code").get_attribute("href"),"https://github.com/barbosawebstudio/Road-to-Pro")
+            self.assertTrue(road.get_by_text("Live beta:",exact=False).is_visible())
+            self.assertEqual(road.get_by_role("link",name="View Road-to-Pro live website").get_attribute("href"),"https://road-to-pro.onrender.com/")
             roof=page.locator(".project").filter(has=page.get_by_role("heading",name="Powell's Roofing"))
             self.assertEqual(roof.get_by_role("link").get_attribute("href"),"https://barbosawebstudio.github.io/Powells-Roofing/")
             self.assertEqual(roof.locator(".project-status").count(),0)
